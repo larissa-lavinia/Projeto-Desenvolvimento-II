@@ -12,7 +12,7 @@ struct Personal {
 };
 
 struct AreaScore {
-	uint16_t p1;	// 01° - 16°
+	uint16_t p1;	// 01° - 16° 
 	uint16_t p2;	// 17° - 32°
 	uint16_t p3;	// 33° - 45° + 3 bits
 };
@@ -93,5 +93,5 @@ namespace ScoreData {
 
 	void SetExam(Score& scoreData, Area area, uint16_t p1, uint16_t p2, uint16_t p3);
 
-	void GetEssay(Score& scoreData, uint16_t value);
+	void SetEssay(Score& scoreData, uint16_t value);
 }
