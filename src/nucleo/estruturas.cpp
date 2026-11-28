@@ -130,8 +130,7 @@ void PersonalData::SetHouseQnt(uint16_t& soceconomicData, uint8_t value) {
 }
 
 uint8_t ScoreData::GetExam(const Score& scoreData, Area area) {
-	return std::_Popcount(scoreData.exam[area].p1) + std::_Popcount(scoreData.exam[area].p2) + std::_Popcount(scoreData.exam[area].p3);
-}
+return std::popcount(scoreData.exam[area].p1) + std::popcount(scoreData.exam[area].p2) + std::popcount(scoreData.exam[area].p3);}
 
 uint16_t ScoreData::GetEssay(const Score& scoreData) {
 	return scoreData.essay;
