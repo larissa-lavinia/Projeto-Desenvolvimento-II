@@ -1,11 +1,11 @@
-#include "app/control_room.hpp"
+#include "control_room.hpp"
 
 #include "imgui.h"
-#include "nucleo/estruturas.hpp"
-#include "ui/home_screen.hpp"
-#include "ui/pagina1_screen.hpp"
-#include "ui/pagina2_screen.hpp"
-#include "ui/pagina3_screen.hpp"
+#include "Nucleo/estruturas.hpp"
+#include "Interface/home_screen.hpp"
+#include "Interface/pagina1_screen.hpp"
+#include "Interface/pagina2_screen.hpp"
+#include "Interface/pagina3_screen.hpp"
 
 namespace {
     AppPage currentPage = AppPage::Home;

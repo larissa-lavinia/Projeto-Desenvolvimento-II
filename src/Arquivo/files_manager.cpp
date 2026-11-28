@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "files_manager.hpp"
-#include "nucleo/estruturas.hpp"
+#include "Nucleo/estruturas.hpp"
 
 const char* ACRONYMS[27] = {
     "AC","AL","AM","AP","BA","CE","DF","ES","GO","MA","MG","MS","MT",
