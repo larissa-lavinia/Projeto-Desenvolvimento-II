@@ -10,7 +10,13 @@
 #include "Estatisticas.h"
 #include <iomanip>
 #include <cmath>
+#include <vector>
+#include <cstdint>
 using namespace std;
+
+#include "files_manager.hpp"
+#include "nucleo/estruturas.hpp"
+
 
 const int TAM_MAX = 58203;
 NotaDeCorte notas[TAM_MAX];
@@ -27,7 +33,7 @@ void menu(){
     SetConsoleCP(CP_UTF8);
     setlocale(LC_ALL, ".UTF8");
 
-    char opc;
+    char opc = 90;
 
     while (opc != 8){
 

@@ -1,49 +1,14 @@
-#ifndef ESTATISTICAS_H
-#define ESTATISTICAS_H
+#pragma once
 
-#include <string>
-#include <fstream>
+#include <cstdint>
+#include <cstddef>
+#include "estruturas.hpp"
 
-using namespace std;
-
-struct NotaDeCorte{
-    string edicao;
-    int CoIes;
-    string NoIes;
-    string SgIes;
-    string OrganizacaoAcademica;
-    string Categoria;
-    string Campus;
-    string Munincipio;
-    string Estado;
-    string Regiao;
-    int CoIesCurso;
-    string NomeCurso;
-    string grau;
-    string turno;
-    char ModConcorrencia;
-    string TipoConcorrencia;
-    string DsModConcorrencia;
-    int Vagas;
-    float NotaCorte;
-    int QtdIncricao;
+struct EstatisticaNota {
+    double media;
+    size_t quantidade;
 };
 
-namespace ndc{
-
-void menu();
-
-int CarregarArquivo(ifstream &f, NotaDeCorte notas[]);
-void ConsultarSisu();
-void Filtros(NotaDeCorte notas[], int totalRegistros);
-void ExibirRegistro(const NotaDeCorte &n);
-void ExibirListaNotasCorte(const NotaDeCorte &n);
-void ExibirListaNotasCorte(NotaDeCorte lista[], int qtd);
-int AplicarFiltro(NotaDeCorte vetor[], int totalRegistros, const string &campo, const string &valor);
-void ExibirMedias(NotaDeCorte registros[], int quantidade);
-void FiltrosParticipantes();
-int Encontrar (string filtros[]);
-
-}
-
-#endif
+// Recebe os participantes, o tamanho do array e o valor de renda para filtrar,
+// e retorna a média (ex.: soma das áreas) e quantos participantes entraram no cálculo.
+EstatisticaNota calcularMediaPorRenda(const Participant* participantes, size_t total, uint8_t rendaAlvo);
