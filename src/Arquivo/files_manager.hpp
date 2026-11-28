@@ -1,6 +1,7 @@
 #pragma once
 
 #include <fstream>
+#include <cstdint>
 
 typedef struct request {
     uint8_t id;
