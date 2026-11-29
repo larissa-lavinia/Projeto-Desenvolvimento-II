@@ -363,8 +363,8 @@ Personal createPersonal(const std::string& line, std::string& uf, ColunsSocialIn
 
     int count = 0;
     while(std::getline(ss, field, ';')) {
-        if(count == indexes.iCor) PersonalData::SetRace(p.participante, code(toInt(field), 5, 0));
-        else if(count == indexes.iFaixa) PersonalData::SetAge(p.participante, code(toInt(field), 20, 20));
+        if(count == indexes.iCor) PersonalData::SetRace(p.participante, code(toInt(field), 6, 6));
+        else if(count == indexes.iFaixa) PersonalData::SetAge(p.participante, code(toInt(field), 20, 0));
         else if(count == indexes.iNac) PersonalData::SetNationality(p.participante, code(toInt(field), 4, 0));
         else if(count == indexes.iOcupMae) PersonalData::SetMotherOcup(p.socioeconomico, (uint8_t)letterToInt(field));
         else if(count == indexes.iOcupPai) PersonalData::SetFatherOcup(p.socioeconomico, (uint8_t)letterToInt(field));

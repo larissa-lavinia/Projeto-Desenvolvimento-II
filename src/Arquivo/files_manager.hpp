@@ -2,6 +2,7 @@
 
 #include <fstream>
 #include <cstdint>
+#include <string>
 
 typedef struct request {
     uint8_t id;
@@ -54,6 +55,8 @@ ReturnCode send(uint8_t moduleId, Request requestCode);
  */
 
 Request receive(uint8_t moduleId);
+
+int ufIndex(const std::string& sigla);
 
 /** @brief Inicialização de microdados
  * 

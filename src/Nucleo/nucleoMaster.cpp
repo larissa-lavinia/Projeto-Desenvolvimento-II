@@ -16,7 +16,7 @@ void Estatistica(Request request) {
 
 void Nucleo::Listener() {
 	Request request = receive(1);
-	if (request.requiredData == 255) {
+	if (request.id == 5 && request.requiredData == 255) {
 		Estatistica(request);
 	}
 }

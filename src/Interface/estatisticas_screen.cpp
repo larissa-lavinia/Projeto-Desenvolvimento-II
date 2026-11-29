@@ -46,9 +46,6 @@ namespace {
 
 	constexpr float MARGIN = 64.0f;
 
-	const char* anos[] = { "2024", "2025" };
-	const int anosValor[] = { 24, 25 };
-
 	const char* regioes[] = {
 		"Todas", "Norte", "Nordeste",
 		"Centro-Oeste", "Sudeste", "Sul"
@@ -81,11 +78,17 @@ namespace {
 	};
 	constexpr int qtdUF = sizeof(ufs) / sizeof(ufs[0]);
 
-	int anoSel = 0;
+	int anoSelecionado = 25;
 	int regiaoSel = 0;
 	int estadoSel = 0;
 	int tipoSel = 0;
 	int valorSel = 0;
+	std::vector<Participant> participantesCache;
+	int anoCache = -1;
+	int estadoCache = -2;
+	bool requisicaoPendente = false;
+	int anoPendente = -1;
+	int estadoPendente = -2;
 
 	struct Resultado {
 		int quantidade = 0;
@@ -149,6 +152,35 @@ namespace {
 		ImGui::Combo(id, value, items, count);
 	}
 
+	bool ArquivoDisponivel(const std::string& caminho) {
+		std::ifstream arquivo(caminho, std::ios::binary);
+		return arquivo.is_open();
+	}
+
+	int MontarAnosDisponiveis(const char** nomes, int* valores) {
+		static const char* nomesAnos[] = { "2024", "2025" };
+		static const int valoresAnos[] = { 24, 25 };
+		int quantidade = 0;
+
+		for (int i = 0; i < 2; ++i) {
+			const std::string ano = std::to_string(valoresAnos[i]);
+			const std::string prefixo = "files/";
+
+			if (!ArquivoDisponivel(prefixo + "enem_social_" + ano + ".dat") ||
+				!ArquivoDisponivel(prefixo + "enem_social_header_" + ano + ".dat") ||
+				!ArquivoDisponivel(prefixo + "enem_results_" + ano + ".dat") ||
+				!ArquivoDisponivel(prefixo + "enem_results_header_" + ano + ".dat")) {
+				continue;
+			}
+
+			nomes[quantidade] = nomesAnos[i];
+			valores[quantidade] = valoresAnos[i];
+			++quantidade;
+		}
+
+		return quantidade;
+	}
+
 	int MontarEstados(int regiao, const char** nomes, int* indices) {
 		int n = 0;
 
@@ -160,7 +192,7 @@ namespace {
 				continue;
 
 			nomes[n] = ufs[i].nome;
-			indices[n++] = i;
+			indices[n++] = ufIndex(ufs[i].nome);
 		}
 		return n;
 	}
@@ -170,13 +202,13 @@ namespace {
 		quantidade = 0;
 
 		if (tipo == 0) {
-			nomes[0] = "Masculino"; valores[0] = 1;
-			nomes[1] = "Feminino";  valores[1] = 2;
+			nomes[0] = "Masculino"; valores[0] = 0;
+			nomes[1] = "Feminino";  valores[1] = 1;
 			quantidade = 2;
 		}
 		else if (tipo == 1) {
-			nomes[0] = "Pública"; valores[0] = 1;
-			nomes[1] = "Privada"; valores[1] = 2;
+			nomes[0] = "Pública"; valores[0] = 0;
+			nomes[1] = "Privada"; valores[1] = 1;
 			quantidade = 2;
 		}
 		else if (tipo == 2) {
@@ -185,9 +217,11 @@ namespace {
 			quantidade = 2;
 		}
 		else if (tipo == 3) {
-			nomes[0] = "Concluído"; valores[0] = 1;
-			nomes[1] = "Cursando";  valores[1] = 2;
-			quantidade = 2;
+			nomes[0] = "Já concluiu";                      valores[0] = 0;
+			nomes[1] = "Concluirá neste ano";              valores[1] = 1;
+			nomes[2] = "Concluirá após este ano";          valores[2] = 2;
+			nomes[3] = "Não concluiu e não está cursando"; valores[3] = 3;
+			quantidade = 4;
 		}
 		else if (tipo == 4) {
 			nomes[0] = "Não declarado"; valores[0] = 0;
@@ -196,81 +230,117 @@ namespace {
 			nomes[3] = "Parda";         valores[3] = 3;
 			nomes[4] = "Amarela";       valores[4] = 4;
 			nomes[5] = "Indígena";      valores[5] = 5;
-			quantidade = 6;
+			nomes[6] = "Não dispõe da informação"; valores[6] = 6;
+			quantidade = 7;
 		}
 		else if (tipo == 5) {
-			nomes[0] = "Brasileira";   valores[0] = 1;
-			nomes[1] = "Naturalizado"; valores[1] = 2;
-			nomes[2] = "Estrangeira";  valores[2] = 3;
-			quantidade = 3;
+			nomes[0] = "Não informado";                  valores[0] = 0;
+			nomes[1] = "Brasileira";                     valores[1] = 1;
+			nomes[2] = "Brasileira naturalizada";        valores[2] = 2;
+			nomes[3] = "Estrangeira";                    valores[3] = 3;
+			nomes[4] = "Brasileira nascida no exterior"; valores[4] = 4;
+			quantidade = 5;
 		}
 		else if (tipo == 6) {
-			static char idades[91][16];
+			static const char* faixas[] = {
+				"Menor de 17 anos", "17 anos", "18 anos", "19 anos", "20 anos",
+				"21 anos", "22 anos", "23 anos", "24 anos", "25 anos",
+				"26 a 30 anos", "31 a 35 anos", "36 a 40 anos", "41 a 45 anos",
+				"46 a 50 anos", "51 a 55 anos", "56 a 60 anos", "61 a 65 anos",
+				"66 a 70 anos", "Mais de 70 anos"
+			};
 
-			for (int i = 0; i <= 90; ++i) {
-				int idade = i + 10;
-				std::snprintf(idades[i], sizeof(idades[i]),
-					"%d anos", idade);
-
-				nomes[i] = idades[i];
-				valores[i] = static_cast<uint8_t>(idade);
+			for (int i = 0; i < 20; ++i) {
+				nomes[i] = faixas[i];
+				valores[i] = static_cast<uint8_t>(i + 1);
 			}
 
-			quantidade = 91;
+			quantidade = 20;
 		}
 		else if (tipo == 7) {
-			nomes[0] = "Até 1 salário";       valores[0] = 1;
-			nomes[1] = "1 a 2 salários";      valores[1] = 2;
-			nomes[2] = "2 a 5 salários";      valores[2] = 3;
-			nomes[3] = "5 a 10 salários";    valores[3] = 4;
-			nomes[4] = "10 a 20 salários";   valores[4] = 5;
-			nomes[5] = "Mais de 20 salários"; valores[5] = 6;
-			quantidade = 6;
+			static const char* faixas[] = {
+				"Nenhuma renda",
+				"Até 1 salário mínimo",
+				"Mais de 1 até 1,5 salários mínimos",
+				"Mais de 1,5 até 2 salários mínimos",
+				"Mais de 2 até 2,5 salários mínimos",
+				"Mais de 2,5 até 3 salários mínimos",
+				"Mais de 3 até 4 salários mínimos",
+				"Mais de 4 até 5 salários mínimos",
+				"Mais de 5 até 6 salários mínimos",
+				"Mais de 6 até 7 salários mínimos",
+				"Mais de 7 até 8 salários mínimos",
+				"Mais de 8 até 9 salários mínimos",
+				"Mais de 9 até 10 salários mínimos",
+				"Mais de 10 até 12 salários mínimos",
+				"Mais de 12 até 15 salários mínimos",
+				"Mais de 15 até 20 salários mínimos",
+				"Mais de 20 salários mínimos"
+			};
+
+			for (int i = 0; i < 17; ++i) {
+				nomes[i] = faixas[i];
+				valores[i] = static_cast<uint8_t>(i);
+			}
+
+			quantidade = 17;
 		}
 	}
 
 	// Ligar esta função ao files_manager.
 	// Ela deve retornar os participantes do ano/região/UF selecionados.
-	bool ObterParticipantes(int ano, int regiao, int uf, Participant*& dados, size_t& total) {
+	bool ObterParticipantes(int ano, int regiao, int uf, const Participant*& dados, size_t& total) {
 		dados = nullptr;
 		total = 0;
 
-		Request request = receive(5);
+		const int estadoRequisitado = uf < 0 ? 255 : uf;
+		if (anoCache == ano && estadoCache == estadoRequisitado) {
+			requisicaoPendente = false;
+			dados = participantesCache.data();
+			total = participantesCache.size();
+			return total > 0;
+		}
 
-		if (request.requiredData == 255) {
-			ifstream response("files/connection1.dat", std::ios::binary);
+		Request resposta = receive(5);
 
-			if (!response.is_open())
+		if (resposta.id == 1 && resposta.year == ano &&
+			resposta.state == estadoRequisitado && resposta.requiredData == 255) {
+			requisicaoPendente = false;
+
+			ifstream responseFile("files/connection1.dat", std::ios::binary);
+			if (!responseFile.is_open())
 				return false;
 
-			vector<Participant> filtredParticipants;
+			vector<Participant> participantesRecebidos;
 			Participant partBuffer{};
 
-			while (response.read((char*)&partBuffer, sizeof(Participant))) {
-				filtredParticipants.push_back(partBuffer);
-				//std::cout << "Participant -> " << filtredParticipants.back().personal.participante << std::endl;
+			while (responseFile.read((char*)&partBuffer, sizeof(Participant))) {
+				participantesRecebidos.push_back(partBuffer);
 			}
 
-			if (response.bad())
+			if (responseFile.bad())
 				return false;
 
-			response.close();
+			responseFile.close();
 
-			total = filtredParticipants.size();
-
-			if (total == 0)
-				return false;
-
-			dados = new Participant[total];
-
-			std::copy(filtredParticipants.begin(), filtredParticipants.end(), dados);
-
-			return true;
+			participantesCache.swap(participantesRecebidos);
+			anoCache = ano;
+			estadoCache = estadoRequisitado;
+			dados = participantesCache.data();
+			total = participantesCache.size();
+			return total > 0;
 		}
-		else {
-			Request newRequest = { 5, (uint8_t)ano, (uint8_t)uf, 255 };
-			if (send(1, newRequest) != ReturnCode::SUCCESS)
+
+		if (!requisicaoPendente || anoPendente != ano || estadoPendente != estadoRequisitado) {
+			Request novaRequisicao = { 5, (uint8_t)ano, (uint8_t)estadoRequisitado, 255 };
+			if (send(1, novaRequisicao) != ReturnCode::SUCCESS) {
+				requisicaoPendente = false;
 				return false;
+			}
+
+			requisicaoPendente = true;
+			anoPendente = ano;
+			estadoPendente = estadoRequisitado;
 		}
 
 		return false;
@@ -280,14 +350,11 @@ namespace {
 
 		Resultado resultado;
 
-		Participant* participantes = nullptr;
+		const Participant* participantes = nullptr;
 		size_t total = 0;
 
 		if (!ObterParticipantes(ano, regiao, uf, participantes, total))
 			return resultado;
-
-		if(participantes != nullptr) std::cout << "Nao eh null" << std::endl;
-		else std::cout << "Eh null" << std::endl;
 		
 		const char* nomes[128];
 		uint8_t valores[128];
@@ -334,7 +401,28 @@ void DrawEstatisticasScreen() {
 	float filterW = (width - 3 * gap) / 4;
 	float x = left;
 
-	Filter(dl, "ANO / EDIÇÃO", "##ano", &anoSel, anos, 2, x, y, filterW);
+	const char* anosDisponiveis[2];
+	int valoresAnosDisponiveis[2];
+	const int quantidadeAnos = MontarAnosDisponiveis(anosDisponiveis, valoresAnosDisponiveis);
+	if (quantidadeAnos == 0) {
+		Text(dl, left, y, 15, TEXT, "Não há edições com todos os arquivos de dados necessários.");
+		return;
+	}
+
+	int anoSel = 0;
+	for (int i = 0; i < quantidadeAnos; ++i) {
+		if (valoresAnosDisponiveis[i] == anoSelecionado) {
+			anoSel = i;
+			break;
+		}
+	}
+	if (valoresAnosDisponiveis[anoSel] != anoSelecionado) {
+		anoSel = quantidadeAnos - 1;
+		anoSelecionado = valoresAnosDisponiveis[anoSel];
+	}
+
+	Filter(dl, "ANO / EDIÇÃO", "##ano", &anoSel, anosDisponiveis, quantidadeAnos, x, y, filterW);
+	anoSelecionado = valoresAnosDisponiveis[anoSel];
 
 	x += filterW + gap;
 
@@ -383,16 +471,19 @@ void DrawEstatisticasScreen() {
 
 	static Resultado resultado;
 
-	bool mudou = anoSel != ultimoAno || regiaoSel != ultimaRegiao || indicesUF[estadoSel] != ultimoEstado || tipoSel != ultimoTipo || valorSel != ultimoValor;
+	bool mudou = anoSelecionado != ultimoAno || regiaoSel != ultimaRegiao || indicesUF[estadoSel] != ultimoEstado || tipoSel != ultimoTipo || valorSel != ultimoValor;
 
 	if (mudou) {
-		resultado = Calcular(anosValor[anoSel], regiaoSel, indicesUF[estadoSel], tipoSel, valorSel);
+		resultado = Calcular(anoSelecionado, regiaoSel, indicesUF[estadoSel], tipoSel, valorSel);
 
-		ultimoAno = anoSel;
+		ultimoAno = anoSelecionado;
 		ultimaRegiao = regiaoSel;
 		ultimoEstado = indicesUF[estadoSel];
 		ultimoTipo = tipoSel;
 		ultimoValor = valorSel;
+	}
+	else if (requisicaoPendente) {
+		resultado = Calcular(anoSelecionado, regiaoSel, indicesUF[estadoSel], tipoSel, valorSel);
 	}
 
 	char quantidade[32];
