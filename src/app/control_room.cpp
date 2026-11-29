@@ -1,11 +1,12 @@
-#include "app/control_room.hpp"
+#include "control_room.hpp"
 
 #include "imgui.h"
-#include "nucleo/estruturas.hpp"
-#include "ui/home_screen.hpp"
-#include "ui/estatisticas_screen.hpp"
-#include "ui/pagina2_screen.hpp"
-#include "ui/pagina3_screen.hpp"
+
+#include "Interface/home_screen.hpp"
+#include "Interface/estatisticas_screen.hpp"
+#include "Interface/pagina2_screen.hpp"
+#include "Interface/pagina3_screen.hpp"
+#include "Interface/simulado_screen.hpp"
 
 namespace {
     AppPage currentPage = AppPage::Home;
@@ -43,6 +44,9 @@ namespace {
         case AppPage::Pagina3:
             DrawPagina3Screen();
             break;
+        case AppPage::Simulado:
+            DrawSimuladoScreen();
+            break;
         }
     }
 }
@@ -77,14 +81,14 @@ void Update() {
     ImDrawList* drawList = ImGui::GetWindowDrawList();
     drawList->AddRectFilled(origin, ImVec2(origin.x + size.x, origin.y + size.y), IM_COL32(12, 20, 35, 255));
 
-    // Cabeçalho compartilhado entre as quatro páginas.
+    // Cabeçalho compartilhado entre as páginas.
     const ImVec2 logo(origin.x + 42.0f, origin.y + 24.0f);
     drawList->AddRectFilled(logo, ImVec2(logo.x + 38.0f, logo.y + 38.0f), IM_COL32(91, 224, 190, 255), 9.0f);
     drawList->AddText(ImGui::GetFont(), 23.0f, ImVec2(logo.x + 11.0f, logo.y + 6.0f), IM_COL32(12, 20, 35, 255), "E");
     drawList->AddText(ImGui::GetFont(), 17.0f, ImVec2(logo.x + 50.0f, logo.y + 2.0f), IM_COL32(240, 245, 250, 255), "ENEMzandia");
     drawList->AddText(ImGui::GetFont(), 10.0f, ImVec2(logo.x + 51.0f, logo.y + 23.0f), IM_COL32(112, 132, 155, 255), "PROJETO ACADÊMICO • UFS");
 
-    ImGui::SetCursorPos(ImVec2(size.x - 4.0f * 112.0f - 3.0f * 10.0f - 42.0f, 24.0f));
+    ImGui::SetCursorPos(ImVec2(size.x - 5.0f * 112.0f - 4.0f * 10.0f - 42.0f, 24.0f));
     DrawNavigationButton("Home", AppPage::Home);
     ImGui::SameLine(0.0f, 10.0f);
     DrawNavigationButton("Estatisticas", AppPage::Estatisticas);
@@ -92,6 +96,8 @@ void Update() {
     DrawNavigationButton("Pagina2", AppPage::Pagina2);
     ImGui::SameLine(0.0f, 10.0f);
     DrawNavigationButton("Pagina3", AppPage::Pagina3);
+    ImGui::SameLine(0.0f, 10.0f);
+    DrawNavigationButton("Simulado", AppPage::Simulado);
 
     drawList->AddLine(ImVec2(origin.x + 42.0f, origin.y + 82.0f),
         ImVec2(origin.x + size.x - 42.0f, origin.y + 82.0f), IM_COL32(43, 61, 83, 255));
