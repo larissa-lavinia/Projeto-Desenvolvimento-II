@@ -151,6 +151,9 @@ ReturnCode returnData(Request request) {
     if(request.requiredData > 6) return ReturnCode::BADREQUEST;
     if(request.state > 26 && request.state != 255) return ReturnCode::BADREQUEST;
 
+    std::ofstream responseFile("files/connection" + std::to_string((int)request.id) + ".dat", std::ios::binary | std::ios::trunc);
+    if(!responseFile.is_open()) return ReturnCode::FILEERROR;
+
     std::ifstream dataFile;
     std::ifstream headerFile;
     int type;
@@ -165,8 +168,6 @@ ReturnCode returnData(Request request) {
         if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
         type = 1;
     }
-    std::ofstream responseFile("files/connection" + std::to_string((int)request.id) + ".dat", std::ios::binary);
-    if(!responseFile.is_open()) return ReturnCode::FILEERROR;
 
     int amount = getTotalEntrants(request.year, request.state, type);
     dataFile.seekg(getPosition(headerFile, request.year, request.state, type));
