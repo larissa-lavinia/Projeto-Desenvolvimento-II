@@ -1,5 +1,8 @@
 #pragma once
 
-namespace Nucleo {
-	void Listener();
+#include "estruturas.hpp"
+#include "../files_manager.hpp"
+
+void listener() {
+	
 }

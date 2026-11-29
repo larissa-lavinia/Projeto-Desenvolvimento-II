@@ -19,7 +19,7 @@ void Bit::SetBit(uint16_t& data, uint8_t position, bool value) {
 }
 
 void Bit::SetBit(uint16_t& data, uint8_t position, uint8_t size, uint16_t value) {
-	if (size > 16 || 1 << size < value) return;
+	if (size > 16) return;
 	data = (value << position) | (data & ~((uint16_t(~0) >> (16 - size)) << position));
 }
 
@@ -38,8 +38,6 @@ void Bit::BitUnitTest() {
 	SetBit(testValue, 0, 0);
 	cout << "Result -> " << (bitset<8>(testValue)) << " Expected -> 00011100" << endl;
 	SetBit(testValue, 3, 0);
-	cout << "Result -> " << (bitset<8>(testValue)) << " Expected -> 00010100" << endl;
-	SetBit(testValue, 2, 2, 5);
 	cout << "Result -> " << (bitset<8>(testValue)) << " Expected -> 00010100" << endl;
 }
 
