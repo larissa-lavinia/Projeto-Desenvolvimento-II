@@ -66,7 +66,7 @@ ReturnCode send(uint8_t moduleId, Request requestCode) {
     connection.write((const char*)&requestCode, sizeof(Request));
     connection.close();
 
-	std::cout << "SENDING { " << (int)requestCode.id << ", " << (int)requestCode.requiredData << ", " << (int)requestCode.state << ", " << (int)requestCode.year << "} to " << (int)moduleId << std::endl;
+    std::cout << "SENDING { " << (int)requestCode.id << ", " << (int)requestCode.requiredData << ", " << (int)requestCode.state << ", " << (int)requestCode.year << "} to " << (int)moduleId << std::endl;
 
     return connection.fail() ? ReturnCode::FILEERROR : ReturnCode::SUCCESS;
 }
@@ -107,7 +107,7 @@ Request receive(uint8_t moduleId) {
         return Request{};
     }
 
-	std::cout << "RECEIVEING { " << (int)requestCode.id << ", " << (int)requestCode.requiredData << ", " << (int)requestCode.state << ", " << (int)requestCode.year << "} from " << (int)requestCode.id << std::endl;
+    std::cout << "RECEIVEING { " << (int)requestCode.id << ", " << (int)requestCode.requiredData << ", " << (int)requestCode.state << ", " << (int)requestCode.year << "} from " << (int)requestCode.id << std::endl;
 
     return requestCode;
 }
@@ -129,17 +129,16 @@ int getTotalEntrants(uint8_t year, uint8_t uf, uint8_t type) {
         }
         file.close();
         return sum;
-    } else if(uf <= 26){
+    } else if(uf <= 26) {
         int value;
         file.seekg(uf * sizeof(int));
         file.read((char*)&value, sizeof(int));
         file.close();
         return value;
-	}
-	else {
-		file.close();
-		return -1;
-	}
+    } else {
+        file.close();
+        return -1;
+    }
 }
 
 int getPosition(std::ifstream& file, uint8_t year, uint8_t uf, uint8_t type) {
@@ -156,129 +155,44 @@ ReturnCode returnData(Request request) {
     if(request.id < 1 || request.id > 5) return ReturnCode::BADREQUEST;
     if(request.requiredData > 6 && request.requiredData != 255) return ReturnCode::BADREQUEST;
     if(request.state > 26 && request.state != 255) return ReturnCode::BADREQUEST;
-	if (request.year < 24 || request.year > 25) return ReturnCode::BADREQUEST;
+    if(request.year < 24 || request.year > 25) return ReturnCode::BADREQUEST;
 
     std::ofstream responseFile("files/connection" + std::to_string((int)request.id) + ".dat", std::ios::binary | std::ios::trunc);
     if(!responseFile.is_open()) return ReturnCode::FILEERROR;
 
     std::ifstream dataFile;
-	std::ifstream dataFile2;
+    std::ifstream dataFile2;
     std::ifstream headerFile;
-	std::ifstream headerFile2;
+    std::ifstream headerFile2;
 
-    int type;
-    if(request.requiredData == 255) {
-		dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-		headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-		dataFile2.open("files/enem_results_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-		headerFile2.open("files/enem_results_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-		if (!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
-		if (!dataFile2.is_open() || !headerFile2.is_open()) return ReturnCode::FILEERROR;
-		type = -1;
+    dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+    headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+    dataFile2.open("files/enem_results_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+    headerFile2.open("files/enem_results_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+    if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
+    if(!dataFile2.is_open() || !headerFile2.is_open()) return ReturnCode::FILEERROR;
 
-    } else if(request.requiredData > 1) {
-        dataFile.open("files/enem_results_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        headerFile.open("files/enem_results_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
-        type = 1;
-    }
-	else {
-        dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
-        type = 0;
-	}
+    int amount = std::min(getTotalEntrants(request.year, request.state, 0), getTotalEntrants(request.year, request.state, 1));
+    dataFile.seekg(getPosition(headerFile, request.year, request.state, 0));
+    dataFile2.seekg(getPosition(headerFile2, request.year, request.state, 1));
 
-	int amount;
-	if (type > -1) {
-	    amount = getTotalEntrants(request.year, request.state, type);
-		dataFile.seekg(getPosition(headerFile, request.year, request.state, type));
-	}
-	else {
-		amount = std::min(getTotalEntrants(request.year, request.state, 0), getTotalEntrants(request.year, request.state, 1));
+    if(amount <= -1) {
+        return ReturnCode::BADREQUEST;
+    }
 
-		dataFile.seekg(getPosition(headerFile, request.year, request.state, 0));
-		dataFile2.seekg(getPosition(headerFile2, request.year, request.state, 1));
-	}
+    for(int i = 0; i < amount; i++) {
+        Participant participantData;
 
-	if (amount <= -1) {
-		return ReturnCode::BADREQUEST;
-	}
+        dataFile.read((char*)&participantData.personal, sizeof(Personal));
+        dataFile2.read((char*)&participantData.score, sizeof(Score));
 
-    switch(request.requiredData) {
-	case 255: {
-		for (int i = 0; i < amount; i++) {
-			Participant participantData;
+        responseFile.write((const char*)&participantData, sizeof(Participant));
+    }
 
-			dataFile.read((char*)&participantData.personal, sizeof(Personal));
-			dataFile2.read((char*)&participantData.score, sizeof(Score));
-		
-			responseFile.write((const char*)&participantData, sizeof(Participant));
-		}
-		break;
-	}
-		
-    case 0: { // participante
-        for(int i = 0; i < amount; i++) {
-            Personal personalData;
-            dataFile.read((char*)&personalData, sizeof(Personal));
-            responseFile.write((const char*)&personalData.participante, sizeof(uint16_t));
-        }
-        break;
-    }
-    case 1: { // socioeconomico
-        for(int i = 0; i < amount; i++) {
-            Personal personalData;
-            dataFile.read((char*)&personalData, sizeof(Personal));
-            responseFile.write((const char*)&personalData.socioeconomico, sizeof(uint16_t));
-        }
-        break;
-    }
-    case 2: { // essay
-        for(int i = 0; i < amount; i++) {
-            Score scoreData;
-            dataFile.read((char*)&scoreData, sizeof(Score));
-            responseFile.write((const char*)&scoreData.essay, sizeof(uint16_t));
-        }
-        break;
-    }
-    case 3: { // Mat
-        for(int i = 0; i < amount; i++) {
-            Score scoreData;
-            dataFile.read((char*)&scoreData, sizeof(Score));
-            responseFile.write((const char*)&scoreData.exam[0], sizeof(AreaScore));
-        }
-        break;
-    }
-    case 4: { // C_Ex
-        for(int i = 0; i < amount; i++) {
-            Score scoreData;
-            dataFile.read((char*)&scoreData, sizeof(Score));
-            responseFile.write((const char*)&scoreData.exam[1], sizeof(AreaScore));
-        }
-        break;
-    }
-    case 5: { // C_Hu
-        for(int i = 0; i < amount; i++) {
-            Score scoreData;
-            dataFile.read((char*)&scoreData, sizeof(Score));
-            responseFile.write((const char*)&scoreData.exam[2], sizeof(AreaScore));
-        }
-        break;
-    }
-    case 6: { // Lin
-        for(int i = 0; i < amount; i++) {
-            Score scoreData;
-            dataFile.read((char*)&scoreData, sizeof(Score));
-            responseFile.write((const char*)&scoreData.exam[3], sizeof(AreaScore));
-        }
-        break;
-    }
-    }
     dataFile.close();
     headerFile.close();
-	dataFile2.close();
-	headerFile2.close();
+    dataFile2.close();
+    headerFile2.close();
     responseFile.close();
     return dataFile.fail() || headerFile.fail() || responseFile.fail() ? ReturnCode::FILEERROR : ReturnCode::SUCCESS;
 }
@@ -306,11 +220,11 @@ uint8_t code(int value, int maxValid, uint8_t missing) {
 }
 
 AreaScore createAreaScore(const std::string& answers, const std::string& key) {
-    AreaScore a{}; 
+    AreaScore a{};
     if((int)answers.size() < 45 || (int)key.size() < 45) return a;
 
     for(int i = 0; i < 45; i++) {
-        bool hit = (answers[i] == key[i]); 
+        bool hit = (answers[i] == key[i]);
         uint16_t& word = (i < 16) ? a.p1 : (i < 32) ? a.p2 : a.p3;
         Bit::SetBit(word, i % 16, hit);
     }
@@ -318,7 +232,7 @@ AreaScore createAreaScore(const std::string& answers, const std::string& key) {
     return a;
 }
 
-void compressLCResponses(std::string &key, uint8_t type) {
+void compressLCResponses(std::string& key, uint8_t type) {
     if(key.size() < 45) return;
     if(!type) { // inglês
         key.erase(5, 5);
@@ -419,7 +333,7 @@ bool fileVerification(const std::string& line, ColunsSocialIndex& indexes, Colun
             else if(data == "SG_UF_PROVA") ResIndexes.iUF = count;
             count++;
         }
-        
+
         return ResIndexes.iResCN != -1 && ResIndexes.iResCH != -1 && ResIndexes.iResLC != -1 && ResIndexes.iResMT != -1
             && ResIndexes.iLang != -1 && ResIndexes.iGabCN != -1 && ResIndexes.iGabCH != -1 && ResIndexes.iGabLC != -1
             && ResIndexes.iGabMT != -1 && ResIndexes.iRed != -1 && ResIndexes.iUF != -1;
@@ -500,7 +414,7 @@ ReturnCode initializeDataFile(std::string path, uint8_t year, uint8_t fileType) 
 
         std::ofstream headerFile("files/enem_results_header_" + std::to_string((int)year) + ".dat", std::ios::binary);
         if(!headerFile.is_open()) return ReturnCode::FILEERROR;
-        
+
         for(int i = 0; i < 28; i++) {
             headerFile.write((const char*)&amountByState[i], sizeof(int));
         }
