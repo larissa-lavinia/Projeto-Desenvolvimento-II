@@ -136,7 +136,7 @@ int getTotalEntrants(uint8_t year, uint8_t uf, uint8_t type) {
     }
 }
 
-int getPosition(std::ifstream& file, uint8_t year, uint8_t uf, uint8_t type) {
+int getPosition(uint8_t year, uint8_t uf, uint8_t type) {
     if(uf == 255) return 0;
     int amount = 0;
     for(int i = 0; i < uf; i++) {
@@ -155,22 +155,20 @@ ReturnCode returnData(Request request) {
     if(!responseFile.is_open()) return ReturnCode::FILEERROR;
 
     std::ifstream dataFile;
-    std::ifstream headerFile;
     int type;
     if(request.requiredData <= 1) {
         dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
+        if(!dataFile.is_open()) return ReturnCode::FILEERROR;
         type = 0;
     } else {
         dataFile.open("files/enem_results_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        headerFile.open("files/enem_results_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
+        if(!dataFile.is_open()) return ReturnCode::FILEERROR;
         type = 1;
     }
 
     int amount = getTotalEntrants(request.year, request.state, type);
-    dataFile.seekg(getPosition(headerFile, request.year, request.state, type));
+    if(amount == -1) return ReturnCode::UNEXPECTEDERROR;
+    dataFile.seekg(getPosition(request.year, request.state, type));
 
     switch(request.requiredData) {
     case 0: { // participante
@@ -231,9 +229,8 @@ ReturnCode returnData(Request request) {
     }
     }
     dataFile.close();
-    headerFile.close();
     responseFile.close();
-    return dataFile.fail() || headerFile.fail() || responseFile.fail() ? ReturnCode::FILEERROR : ReturnCode::SUCCESS;
+    return dataFile.fail() || responseFile.fail() ? ReturnCode::FILEERROR : ReturnCode::SUCCESS;
 }
 
 int toInt(const std::string& s) {
@@ -301,7 +298,7 @@ Score createScore(const std::string& line, std::string& uf, ColunsResultsIndex i
         else if(count == indexes.iUF) uf = field;
         count++;
     }
-    compressLCResponses(sequences[2], lang);
+    compressLCResponses(sequences[2], lang == 1);
     s.exam[0] = createAreaScore(sequences[7], sequences[3]);
     s.exam[1] = createAreaScore(sequences[4], sequences[0]);
     s.exam[2] = createAreaScore(sequences[5], sequences[1]);

@@ -61,7 +61,7 @@ Request receive(uint8_t moduleId);
  * 
  * @param path          Caminho do arquivo .csv informado.
  * @param year          Ano do arquivo informado.
- * @param fileType      Tipo dos microdados: 0 - Resultados, 1 - Social.
+ * @param fileType      Tipo dos microdados: 0 - Social, 1 - Resultados.
  * 
  * @return ReturnCode::SUCCESS        Arquivo binário gravado com sucesso.
  * @return ReturnCode::BADREQUEST     Tipo dos microdados não corresponde.
