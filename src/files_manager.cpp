@@ -142,7 +142,7 @@ int getPosition(std::ifstream& file, uint8_t year, uint8_t uf, uint8_t type) {
     for(int i = 0; i < uf; i++) {
         amount += getTotalEntrants(year, i, type);
     }
-    if(type) return amount * sizeof(Personal);
+    if(!type) return amount * sizeof(Personal);
     else return amount * sizeof(Score);
 }
 
@@ -272,7 +272,7 @@ AreaScore createAreaScore(const std::string& answers, const std::string& key) {
 }
 
 void compressLCResponses(std::string &key, uint8_t type) {
-    if(key.size() <= 5) return;
+    if(key.size() < 45) return;
     if(!type) { // inglês
         key.erase(5, 5);
     } else {
@@ -286,7 +286,7 @@ Score createScore(const std::string& line, std::string& uf, ColunsResultsIndex i
     Score s{};
     std::string sequences[8];
 
-    int count = 0, lang;
+    int count = 0, lang = 0;
     while(std::getline(ss, field, ';')) {
         if(count == indexes.iResCN) sequences[0] = field;
         else if(count == indexes.iResCH) sequences[1] = field;
