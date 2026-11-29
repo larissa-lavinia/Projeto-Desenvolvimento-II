@@ -102,7 +102,7 @@ Request receive(uint8_t moduleId) {
         return Request{};
     }
 
-    if(r.requiredData < 0 || r.requiredData > 11) {
+    if(requestCode.requiredData < 0 || requestCode.requiredData > 11) {
         arquivoConexao.close();
         return Request{};
     }
