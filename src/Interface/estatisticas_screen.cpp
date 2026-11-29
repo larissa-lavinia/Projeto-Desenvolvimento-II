@@ -240,8 +240,6 @@ namespace {
 		if (request.requiredData == 255) {
 			ifstream response("files/connection1.dat", std::ios::binary);
 
-			request.requiredData = 100;
-
 			if (!response.is_open())
 				return false;
 

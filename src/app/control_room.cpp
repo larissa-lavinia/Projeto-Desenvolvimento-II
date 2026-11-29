@@ -100,9 +100,9 @@ void Update() {
     drawList->AddLine(ImVec2(origin.x + 42.0f, origin.y + 82.0f),
         ImVec2(origin.x + size.x - 42.0f, origin.y + 82.0f), IM_COL32(43, 61, 83, 255));
 
-	Nucleo::Listener();
 
     DrawCurrentPage();
+	Nucleo::Listener();
 
     ImGui::End();
     ImGui::PopStyleColor();

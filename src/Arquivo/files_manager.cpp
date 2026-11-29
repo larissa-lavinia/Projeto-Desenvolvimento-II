@@ -66,7 +66,7 @@ ReturnCode send(uint8_t moduleId, Request requestCode) {
     connection.write((const char*)&requestCode, sizeof(Request));
     connection.close();
 
-	std::cout << "SENDING { " << requestCode.id << ", " << requestCode.requiredData << ", " << requestCode.state << ", " << requestCode.year << "} to " << moduleId << std::endl;
+	std::cout << "SENDING { " << (int)requestCode.id << ", " << (int)requestCode.requiredData << ", " << (int)requestCode.state << ", " << (int)requestCode.year << "} to " << (int)moduleId << std::endl;
 
     return connection.fail() ? ReturnCode::FILEERROR : ReturnCode::SUCCESS;
 }
@@ -102,12 +102,12 @@ Request receive(uint8_t moduleId) {
         return Request{};
     }
 
-    if(requestCode.requiredData < 0 || requestCode.requiredData > 11) {
+    if(requestCode.requiredData < 0 || requestCode.requiredData > 11 && requestCode.requiredData != 255) {
         arquivoConexao.close();
         return Request{};
     }
 
-	std::cout << "RECEIVEING { " << requestCode.id << ", " << requestCode.requiredData << ", " << requestCode.state << ", " << requestCode.year << "} from " << requestCode.id << std::endl;
+	std::cout << "RECEIVEING { " << (int)requestCode.id << ", " << (int)requestCode.requiredData << ", " << (int)requestCode.state << ", " << (int)requestCode.year << "} from " << (int)requestCode.id << std::endl;
 
     return requestCode;
 }
@@ -129,13 +129,17 @@ int getTotalEntrants(uint8_t year, uint8_t uf, uint8_t type) {
         }
         file.close();
         return sum;
-    } else {
+    } else if(uf <= 26){
         int value;
         file.seekg(uf * sizeof(int));
         file.read((char*)&value, sizeof(int));
         file.close();
         return value;
-    }
+	}
+	else {
+		file.close();
+		return -1;
+	}
 }
 
 int getPosition(std::ifstream& file, uint8_t year, uint8_t uf, uint8_t type) {
@@ -152,6 +156,7 @@ ReturnCode returnData(Request request) {
     if(request.id < 1 || request.id > 5) return ReturnCode::BADREQUEST;
     if(request.requiredData > 6 && request.requiredData != 255) return ReturnCode::BADREQUEST;
     if(request.state > 26 && request.state != 255) return ReturnCode::BADREQUEST;
+	if (request.year < 24 || request.year > 25) return ReturnCode::BADREQUEST;
 
     std::ofstream responseFile("files/connection" + std::to_string((int)request.id) + ".dat", std::ios::binary | std::ios::trunc);
     if(!responseFile.is_open()) return ReturnCode::FILEERROR;
@@ -162,11 +167,15 @@ ReturnCode returnData(Request request) {
 	std::ifstream headerFile2;
 
     int type;
-    if(request.requiredData == 0 || request.requiredData == 1) {
-        dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-        if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
-        type = 0;
+    if(request.requiredData == 255) {
+		dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+		headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+		dataFile2.open("files/enem_results_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+		headerFile2.open("files/enem_results_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+		if (!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
+		if (!dataFile2.is_open() || !headerFile2.is_open()) return ReturnCode::FILEERROR;
+		type = -1;
+
     } else if(request.requiredData > 1) {
         dataFile.open("files/enem_results_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
         headerFile.open("files/enem_results_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
@@ -174,13 +183,10 @@ ReturnCode returnData(Request request) {
         type = 1;
     }
 	else {
-		dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-		headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-		dataFile2.open("files/enem_results_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-		headerFile2.open("files/enem_results_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
-		if (!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
-		if (!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
-		type = -1;
+        dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+        headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
+        if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
+        type = 0;
 	}
 
 	int amount;
@@ -190,15 +196,19 @@ ReturnCode returnData(Request request) {
 	}
 	else {
 		amount = std::min(getTotalEntrants(request.year, request.state, 0), getTotalEntrants(request.year, request.state, 1));
+
+		dataFile.seekg(getPosition(headerFile, request.year, request.state, 0));
+		dataFile2.seekg(getPosition(headerFile2, request.year, request.state, 1));
+	}
+
+	if (amount <= -1) {
+		return ReturnCode::BADREQUEST;
 	}
 
     switch(request.requiredData) {
 	case 255: {
 		for (int i = 0; i < amount; i++) {
 			Participant participantData;
-
-			dataFile.seekg(getPosition(headerFile, request.year, request.state, 0));
-			dataFile2.seekg(getPosition(headerFile2, request.year, request.state, 1));
 
 			dataFile.read((char*)&participantData.personal, sizeof(Personal));
 			dataFile2.read((char*)&participantData.score, sizeof(Score));
