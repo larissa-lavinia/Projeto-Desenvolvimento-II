@@ -231,7 +231,7 @@ namespace {
 
 	// Ligar esta função ao files_manager.
 	// Ela deve retornar os participantes do ano/região/UF selecionados.
-	bool ObterParticipantes(int ano, int regiao, int uf, Participant* dados, size_t& total) {
+	bool ObterParticipantes(int ano, int regiao, int uf, Participant*& dados, size_t& total) {
 		dados = nullptr;
 		total = 0;
 
@@ -248,7 +248,7 @@ namespace {
 
 			while (response.read((char*)&partBuffer, sizeof(Participant))) {
 				filtredParticipants.push_back(partBuffer);
-				std::cout << "Participant -> " << filtredParticipants.back().personal.participante << std::endl;
+				//std::cout << "Participant -> " << filtredParticipants.back().personal.participante << std::endl;
 			}
 
 			if (response.bad())
@@ -286,6 +286,9 @@ namespace {
 		if (!ObterParticipantes(ano, regiao, uf, participantes, total))
 			return resultado;
 
+		if(participantes != nullptr) std::cout << "Nao eh null" << std::endl;
+		else std::cout << "Eh null" << std::endl;
+		
 		const char* nomes[128];
 		uint8_t valores[128];
 		int quantidadeValores = 0;
@@ -294,7 +297,7 @@ namespace {
 
 		if (valor >= quantidadeValores)
 			return resultado;
-
+		
 		EstatNota* r = Est::Requisicao(tiposRequest[tipo], participantes, total, valores[valor]);
 
 		if (!r)
