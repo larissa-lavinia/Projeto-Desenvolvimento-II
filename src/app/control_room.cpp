@@ -6,9 +6,9 @@
 
 #include "Interface/home_screen.hpp"
 #include "Interface/estatisticas_screen.hpp"
-#include "Interface/pagina2_screen.hpp"
 #include "Interface/pagina3_screen.hpp"
 #include "Interface/simulado_screen.hpp"
+#include "Interface/portal_screen.hpp"
 
 namespace {
     AppPage currentPage = AppPage::Home;
@@ -40,8 +40,8 @@ namespace {
         case AppPage::Estatisticas:
             DrawEstatisticasScreen();
             break;
-        case AppPage::Pagina2:
-            DrawPagina2Screen();
+         case AppPage::Portal:
+            DrawPortalScreen();
             break;
         case AppPage::Pagina3:
             DrawPagina3Screen();
@@ -49,7 +49,8 @@ namespace {
         case AppPage::Simulado:
             DrawSimuladoScreen();
             break;
-        }
+    }
+
     }
 }
 
@@ -95,12 +96,12 @@ void Update() {
     ImGui::SameLine(0.0f, 10.0f);
     DrawNavigationButton("Estatisticas", AppPage::Estatisticas);
     ImGui::SameLine(0.0f, 10.0f);
-    DrawNavigationButton("Pagina2", AppPage::Pagina2);
+    DrawNavigationButton("Portal", AppPage::Portal);
     ImGui::SameLine(0.0f, 10.0f);
     DrawNavigationButton("Pagina3", AppPage::Pagina3);
     ImGui::SameLine(0.0f, 10.0f);
     DrawNavigationButton("Simulado", AppPage::Simulado);
-
+    
     drawList->AddLine(ImVec2(origin.x + 42.0f, origin.y + 82.0f),
         ImVec2(origin.x + size.x - 42.0f, origin.y + 82.0f), IM_COL32(43, 61, 83, 255));
 
