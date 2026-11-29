@@ -2,7 +2,7 @@
 
 enum class AppPage {
     Home,
-    Pagina1,
+    Estatisticas,
     Pagina2,
     Pagina3
 };

@@ -3,7 +3,7 @@
 #include "imgui.h"
 #include "nucleo/estruturas.hpp"
 #include "ui/home_screen.hpp"
-#include "ui/pagina1_screen.hpp"
+#include "ui/estatisticas_screen.hpp"
 #include "ui/pagina2_screen.hpp"
 #include "ui/pagina3_screen.hpp"
 
@@ -34,8 +34,8 @@ namespace {
         case AppPage::Home:
             DrawHomeScreen();
             break;
-        case AppPage::Pagina1:
-            DrawPagina1Screen();
+        case AppPage::Estatisticas:
+            DrawEstatisticasScreen();
             break;
         case AppPage::Pagina2:
             DrawPagina2Screen();
@@ -87,7 +87,7 @@ void Update() {
     ImGui::SetCursorPos(ImVec2(size.x - 4.0f * 112.0f - 3.0f * 10.0f - 42.0f, 24.0f));
     DrawNavigationButton("Home", AppPage::Home);
     ImGui::SameLine(0.0f, 10.0f);
-    DrawNavigationButton("Pagina1", AppPage::Pagina1);
+    DrawNavigationButton("Estatisticas", AppPage::Estatisticas);
     ImGui::SameLine(0.0f, 10.0f);
     DrawNavigationButton("Pagina2", AppPage::Pagina2);
     ImGui::SameLine(0.0f, 10.0f);

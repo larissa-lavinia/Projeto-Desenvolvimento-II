@@ -71,17 +71,17 @@ Personal createPersonal(const std::string &line, ColunsIndex indexes) {
 
     int count = 0;
     while (std::getline(ss, field, ';')) {
-        if(count == indexes.iCor) Data::SetRace(p.participante, code(toInt(field), 5, 0));
-        else if(count == indexes.iFaixa) Data::SetAge(p.participante, code(toInt(field), 20, 20));
-        else if(count == indexes.iNac) Data::SetNationality(p.participante, code(toInt(field), 4, 0));
-        else if(count == indexes.iOcupMae) Data::SetMotherOcup(p.socioeconomico, (uint8_t)letterToInt(field));
-        else if(count == indexes.iOcupPai) Data::SetFatherOcup(p.socioeconomico, (uint8_t)letterToInt(field));
-        else if(count == indexes.iQnt) Data::SetHouseQnt(p.socioeconomico, (uint8_t)toInt(field));
-        else if(count == indexes.iRenda) Data::SetWealth(p.socioeconomico, (uint8_t)letterToInt(field));
-        else if(count == indexes.iSexo) Data::SetSex(p.participante, field == "F");
-        else if(count == indexes.iSitEM) Data::SetSchoolSituation(p.participante, (uint8_t)(toInt(field) - 1)); // Está sendo armazenado só com 2 bits
-        else if(count == indexes.iTipoEM) Data::SetSchoolType(p.participante, toInt(field) == 2);
-        else if(count == indexes.iTreineiro) Data::SetTrainee(p.participante, toInt(field) == 1);
+        if(count == indexes.iCor) PersonalData::SetRace(p.participante, code(toInt(field), 5, 0));
+        else if(count == indexes.iFaixa) PersonalData::SetAge(p.participante, code(toInt(field), 20, 20));
+        else if(count == indexes.iNac) PersonalData::SetNationality(p.participante, code(toInt(field), 4, 0));
+        else if(count == indexes.iOcupMae) PersonalData::SetMotherOcup(p.socioeconomico, (uint8_t)letterToInt(field));
+        else if(count == indexes.iOcupPai) PersonalData::SetFatherOcup(p.socioeconomico, (uint8_t)letterToInt(field));
+        else if(count == indexes.iQnt) PersonalData::SetHouseQnt(p.socioeconomico, (uint8_t)toInt(field));
+        else if(count == indexes.iRenda) PersonalData::SetWealth(p.socioeconomico, (uint8_t)letterToInt(field));
+        else if(count == indexes.iSexo) PersonalData::SetSex(p.participante, field == "F");
+        else if(count == indexes.iSitEM) PersonalData::SetSchoolSituation(p.participante, (uint8_t)(toInt(field) - 1)); // Está sendo armazenado só com 2 bits
+        else if(count == indexes.iTipoEM) PersonalData::SetSchoolType(p.participante, toInt(field) == 2);
+        else if(count == indexes.iTreineiro) PersonalData::SetTrainee(p.participante, toInt(field) == 1);
         count++;
     }
     return p;
