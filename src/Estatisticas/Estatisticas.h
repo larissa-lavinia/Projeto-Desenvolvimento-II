@@ -1,14 +1,28 @@
 #pragma once
 
 #include <cstdint>
+#include <string>
 #include <cstddef>
-#include "estruturas.hpp"
+#include "../nucleo/estruturas.hpp"
 
-struct EstatisticaNota {
+typedef struct EstatNota {
     double media;
     size_t quantidade;
 };
 
-// Recebe os participantes, o tamanho do array e o valor de renda para filtrar,
-// e retorna a média (ex.: soma das áreas) e quantos participantes entraram no cálculo.
-EstatisticaNota calcularMediaPorRenda(const Participant* participantes, size_t total, uint8_t rendaAlvo);
+namespace Est {
+
+EstatNota* Requisicao(const std::string& dado, const Participant* participantes, size_t total, uint8_t valorAlvo);
+
+double somarAcertos(const Participant& participante);
+
+EstatNota CalSexo(const Participant* participantes, size_t total, uint8_t valorAlvo);
+EstatNota CalEscola(const Participant* participantes, size_t total, uint8_t valorAlvo);
+EstatNota CalTreineiro(const Participant* participantes, size_t total, uint8_t valorAlvo);
+EstatNota CalEnsinoMedio(const Participant* participantes, size_t total, uint8_t valorAlvo);
+EstatNota CalCorRaca(const Participant* participantes, size_t total, uint8_t valorAlvo);
+EstatNota CalNacionalidade(const Participant* participantes, size_t total, uint8_t valorAlvo);
+EstatNota CalFaixaEtaria(const Participant* participantes, size_t total, uint8_t valorAlvo);
+EstatNota CalRenda(const Participant* participantes, size_t total, uint8_t valorAlvo);
+
+}
