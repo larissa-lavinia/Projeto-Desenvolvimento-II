@@ -1,0 +1,94 @@
+MATEMATICA - ENEM
+
+1. Estatistica
+Media aritmetica: soma dos valores dividida pela quantidade.
+Moda: valor que mais aparece.
+Mediana: valor central depois de ordenar os dados; se houver quantidade par, e a media dos dois valores centrais.
+Exemplo: em 2, 3, 3, 8, 9, a media e 5, a moda e 3 e a mediana e 3.
+Como aparece no ENEM?
+Em tabelas, pesquisas, graficos, indicadores e comparacoes de dados.
+
+2. Razao, proporcao e regra de tres
+Razao e a comparacao entre duas grandezas por divisao.
+Proporcao e a igualdade entre duas razoes.
+Na regra de tres, organize as grandezas e verifique se a relacao e direta ou inversa.
+Exemplo direto: se 2 cadernos custam R$ 10, 4 cadernos custam R$ 20.
+Como aparece no ENEM?
+Em receitas, escalas, velocidade, consumo, produtividade e situacoes de proporcionalidade.
+
+3. Geometria espacial
+Estuda solidos como cubo, paralelepipedo, prisma, piramide, cilindro, cone e esfera.
+Volume do paralelepipedo: V = comprimento * largura * altura.
+Volume do cubo: V = lado^3.
+Volume do cilindro: V = pi * raio^2 * altura.
+Como aparece no ENEM?
+Em embalagens, reservatorios, caixas, construcoes e comparacao de capacidade.
+
+4. Porcentagem
+Porcentagem representa uma parte de 100.
+Para calcular 20% de 150: 20/100 * 150 = 30.
+Aumento: valor final = valor inicial * (1 + taxa/100).
+Desconto: valor final = valor inicial * (1 - taxa/100).
+Aumentos e descontos sucessivos devem ser calculados um depois do outro, e nao simplesmente somados.Como aparece no ENEM?
+Em descontos, impostos, pesquisas, reajustes, consumo e variacoes de preco.
+
+5. Matematica financeira
+Juros simples: J = C * i * t.
+Montante simples: M = C + J.
+Juros compostos: M = C * (1 + i)^t.
+C e capital, i e taxa por periodo, t e numero de periodos e M e montante.
+Como aparece no ENEM?
+Em emprestimos, financiamentos, investimentos, compras parceladas e comparacao de propostas.
+
+6. Geometria plana
+Estuda figuras como triangulos, quadrilateros e circulos.
+Retangulo: area = base * altura.
+Triangulo: area = base * altura / 2.
+Quadrado: area = lado^2.
+Circulo: area = pi * raio^2.
+Perimetro e a medida do contorno.
+Como aparece no ENEM?
+Em plantas, terrenos, pisos, mapas, reformas e calculo de materiais.
+
+7. Funcoes
+Funcao do primeiro grau: f(x) = ax + b. Seu grafico e uma reta.
+Funcao do segundo grau: f(x) = ax^2 + bx + c. Seu grafico e uma parabola.
+Funcoes exponenciais envolvem a variavel no expoente; as logaritmicas ajudam a resolver relacoes inversas das exponenciais.
+Como aparece no ENEM?
+Em graficos de crescimento, decaimento, custos, lucro, trajetorias e fenomenos naturais.
+
+8. Probabilidade
+Probabilidade de um evento em casos equiprovaveis: numero de casos favoraveis / numero de casos possiveis.
+Exemplo: em um dado comum, a chance de sair numero par e 3/6 = 1/2 = 50%.
+Como aparece no ENEM?
+Em sorteios, jogos, pesquisas, chances e analise de riscos.
+
+9. Analise combinatoria
+Principio fundamental da contagem: multiplique o numero de possibilidades de cada etapa.
+Permutacao: organizacao de todos os elementos.
+Arranjo: escolha em que a ordem importa.
+Combinacao: escolha em que a ordem nao importa.
+Como aparece no ENEM?
+Em senhas, filas, placas, equipes, comissoes e organizacao de possibilidades.
+
+10. Progressao aritmetica e geometrica
+PA: cada termo e obtido somando uma razao constante. Termo geral: an = a1 + (n - 1) * r.
+PG: cada termo e obtido multiplicando por uma razao constante. Termo geral: an = a1 * q^(n - 1).
+Como aparece no ENEM?
+Em sequencias, parcelamentos, crescimento constante e crescimento multiplicativo.
+
+11. Trigonometria
+Em triangulo retangulo:
+sen = cateto oposto / hipotenusa.
+cos = cateto adjacente / hipotenusa.
+tan = cateto oposto / cateto adjacente.
+O ciclo trigonometrico relaciona angulos e coordenadas na circunferencia.
+Como aparece no ENEM?
+Em alturas, distancias, inclinacoes, sombras, rampas e ondas.
+
+12. Equacoes e sistemas
+Equacao do primeiro grau tem variavel elevada a 1. Equacao do segundo grau tem forma ax^2 + bx + c = 0.
+Formula de Bhaskara: x = (-b +/- raiz de (b^2 - 4ac)) / (2a).
+Sistemas reúnem duas ou mais equacoes e podem ser resolvidos por substituicao ou adicao.
+Como aparece no ENEM?
+Em problemas de idade, precos, quantidades, medidas e situacoes que relacionam duas incognitas.

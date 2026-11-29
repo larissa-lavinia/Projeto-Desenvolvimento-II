@@ -3,7 +3,7 @@
 enum class AppPage {
     Home,
     Pagina1,
-    Pagina2,
+    Portal,
     Pagina3,
     Simulado
 };

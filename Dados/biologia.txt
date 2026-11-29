@@ -1,0 +1,50 @@
+BIOLOGIA - ENEM
+
+1. Ecologia
+Estuda as relacoes entre os seres vivos e o ambiente. Conceitos importantes: individuo, populacao, comunidade, ecossistema e biosfera.
+Cadeia alimentar representa a transferencia de materia e energia. Produtores fabricam materia organica; consumidores alimentam-se de outros seres; decompositores reciclam nutrientes.
+Como aparece no ENEM?
+Em cadeias e teias alimentares, ciclos biogeoquimicos, impactos ambientais e conservacao.
+
+2. Genetica
+Estuda a hereditariedade. Gene e um trecho de DNA; alelos sao formas de um gene; genotipo e a constituicao genetica; fenotipo e a caracteristica observavel, influenciada por genes e ambiente.
+Na heranca dominante simples, um alelo dominante pode determinar o fenotipo mesmo em heterozigose.
+Exemplo: no cruzamento Aa x Aa, as combinacoes possiveis sao AA, Aa, Aa e aa. A proporcao genotipica e 1:2:1.
+Como aparece no ENEM?
+Em heredogramas, cruzamentos, probabilidade genetica e biotecnologia.
+
+3. Fisiologia human
+Estuda o funcionamento do corpo. Sistemas digestorio, respiratorio, circulatorio, nervoso, endocrino, urinario e imunologico atuam de forma integrada.
+Como aparece no ENEM?
+Em questoes sobre alimentacao, exercicio, doencas, vacinas e funcionamento dos sistemas.
+
+4. Citologia
+Estuda as celulas. A membrana controla a entrada e saida de substancias; o citoplasma abriga estruturas celulares; o nucleo guarda o material genetico nas celulas eucariontes.
+Mitocondrias participam da respiracao celular; ribossomos produzem proteinas; cloroplastos realizam fotossintese em organismos fotossintetizantes.
+Como aparece no ENEM?
+Em imagens de celulas, organelas, transporte pela membrana e metabolismo energetico.
+
+5. Evolucao biologica
+Explica a diversidade dos seres vivos por mudancas hereditarias ao longo das geracoes. A selecao natural favorece caracteristicas que aumentam o sucesso reprodutivo em determinado ambiente.
+Como aparece no ENEM?
+Em adaptacao, resistencia bacteriana, selecao natural, evidencias evolutivas e biodiversidade.
+6. Biotecnologia
+Utiliza organismos ou moleculas biologicas para desenvolver produtos e processos. Inclui engenharia genetica, DNA recombinante, testes geneticos, transgenicos e producao de medicamentos.
+Como aparece no ENEM?
+Em aplicacoes, beneficios, riscos, bioetica e impactos sociais da tecnologia.
+
+7. Microbiologia
+Estuda microrganismos, como bacterias, fungos, protozoarios e virus. Nem todos causam doencas; muitos sao importantes na decomposicao, alimentacao e producao de substancias.
+Como aparece no ENEM?
+Em vacinacao, higiene, saneamento, epidemias, fermentacao e uso de antibioticos.
+
+8. Botanica
+Estuda as plantas. Raiz absorve agua e sais; caule sustenta e transporta; folhas realizam principalmente fotossintese; flores participam da reproducao em angiospermas.
+Fotossintese utiliza luz, agua e gas carbonico para produzir materia organica e liberar oxigenio.
+Como aparece no ENEM?
+Em ciclos de vida, fotossintese, desmatamento, agricultura e adaptacoes vegetais.
+
+9. Doencas e saude publica
+Envolve prevencao, transmissao e controle de doencas. Saneamento, vacinacao, vigilancia epidemiologica e acesso a servicos de saude sao fundamentais.
+Como aparece no ENEM?
+Em campanhas de saude, vetores, vacinas, epidemias e medidas preventivas.
