@@ -142,7 +142,8 @@ int getPosition(std::ifstream& file, uint8_t year, uint8_t uf, uint8_t type) {
     for(int i = 0; i < uf; i++) {
         amount += getTotalEntrants(year, i, type);
     }
-    return amount * sizeof(Personal);
+    if(type) return amount * sizeof(Personal);
+    else return amount * sizeof(Score);
 }
 
 ReturnCode returnData(Request request) {

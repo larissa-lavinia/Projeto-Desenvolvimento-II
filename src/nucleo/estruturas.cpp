@@ -19,7 +19,7 @@ void Bit::SetBit(uint16_t& data, uint8_t position, bool value) {
 }
 
 void Bit::SetBit(uint16_t& data, uint8_t position, uint8_t size, uint16_t value) {
-	if (size > 16) return;
+	if (size > 16 || size << 1 < value) return;
 	data = (value << position) | (data & ~((uint16_t(~0) >> (16 - size)) << position));
 }
 
