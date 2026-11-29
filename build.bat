@@ -39,6 +39,14 @@ echo       BUILD CONCLUIDA
 echo ==========================================
 echo.
 
-start "" "build\Release\ENEMzandia.exe"
+
+if exist "build\Release\ENEMzandia.exe" (
+    start "" "build\Release\ENEMzandia.exe"
+) else if exist "build\ENEMzandia.exe" (
+    start "" "build\ENEMzandia.exe"
+) else (
+    echo Executavel nao encontrado!
+    pause
+)
 
 endlocal

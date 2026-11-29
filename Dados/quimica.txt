@@ -1,0 +1,45 @@
+QUIMICA - ENEM
+
+1. Quimica organica
+Estuda principalmente os compostos de carbono. Hidrocarbonetos possuem carbono e hidrogenio. Funcoes organicas incluem alcool, aldeido, cetona, acido carboxilico, ester, eter e amina.
+Como aparece no ENEM?
+Em combustiveis, plasticos, medicamentos, alimentos, cosmeticos e impactos ambientais.
+
+2. Fisico-quimica
+Estuda as relacoes entre materia, energia e transformacoes. Inclui solucoes, concentracao, termoquimica, cinetica e equilibrio quimico.
+Concentracao comum: C = massa do soluto / volume da solucao.
+Como aparece no ENEM?
+Em diluicao, misturas, energia de reacoes, velocidade de reacao e processos industriais.
+
+3. Estequiometria
+Relaciona as quantidades de reagentes e produtos em uma reacao quimica. A equacao deve estar balanceada, respeitando a conservacao dos atomos.
+Roteiro: balancear a equacao, identificar a proporcao em mol, converter os dados e calcular a quantidade solicitada.
+Como aparece no ENEM?
+Em combustao, producao industrial, rendimento, reagente limitante e problemas ambientais.
+
+4. Separacao de misturas
+Metodos dependem das propriedades dos componentes.
+Filtracao: separa solido de liquido.
+Decantacao: separa fases por diferenca de densidade.
+Destilacao: utiliza diferencas de pontos de ebulicao.
+Centrifugacao: acelera a separacao por densidade.
+Como aparece no ENEM?
+Em tratamento de agua, reciclagem, industria do petroleo e processos cotidianos.
+
+5. Ligacoes quimicas
+Ligacao ionica envolve transferencia de eletrons e formacao de ions. Ligacao covalente envolve compartilhamento de eletrons. Ligacao metalica ocorre entre atomos metalicos com eletrons deslocalizados.
+Como aparece no ENEM?
+Em propriedades de materiais, condutividade, solubilidade e pontos de fusao.6. Tabela periodica
+Organiza os elementos por numero atomico. Periodos sao linhas e familias ou grupos sao colunas. Elementos de uma mesma familia apresentam propriedades quimicas semelhantes.
+Como aparece no ENEM?
+Em propriedades periodicas, localizacao de elementos e aplicacoes de substancias.
+
+7. Quimica ambiental
+Analisa substancias e processos quimicos no ambiente. Poluentes atmosfericos podem contribuir para chuva acida, efeito estufa intensificado e problemas respiratorios. Contaminantes na agua e no solo afetam ecossistemas e saude.
+Como aparece no ENEM?
+Em poluicao, tratamento de residuos, combustiveis, agua, reciclagem e sustentabilidade.
+
+8. Acidos e bases
+Pela definicao de Arrhenius, acidos liberam H+ em agua e bases liberam OH-. A escala de pH indica acidez ou basicidade: pH menor que 7 e acido; pH igual a 7 e neutro; pH maior que 7 e basico, em condicoes usuais.
+Como aparece no ENEM?
+Em produtos domesticos, agricultura, tratamento de agua, indicadores e reacoes de neutralizacao.

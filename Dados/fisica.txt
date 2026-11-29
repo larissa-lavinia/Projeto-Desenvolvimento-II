@@ -1,0 +1,53 @@
+FISICA - ENEM
+
+1. Eletrodinamica
+Estuda cargas eletricas em movimento e circuitos. Corrente eletrica: i = Q/t. Pela Lei de Ohm: U = R * i. Potencia eletrica: P = U * i.
+Exemplo: um aparelho ligado a 120 V e percorrido por corrente de 2 A tem potencia P = 120 * 2 = 240 W.
+Como aparece no ENEM?
+Em contas de energia, circuitos, resistencias, consumo e eficiencia de aparelhos.
+
+2. Ondulatoria
+Ondas transportam energia sem transportar materia de forma permanente. Relacao fundamental: v = lambda * f, em que v e velocidade, lambda e comprimento de onda e f e frequencia.
+Som e uma onda mecanica; luz e uma onda eletromagnetica.
+Como aparece no ENEM?
+Em som, musica, telecomunicacoes, exames de imagem e fenomenos luminosos.
+
+3. Dinamica
+Estuda as causas do movimento. As Leis de Newton relacionam forca e movimento.
+Segunda lei: F = m * a.
+Exemplo: uma massa de 2 kg submetida a aceleracao de 3 m/s2 sofre forca resultante de 6 N.
+Como aparece no ENEM?
+Em situacoes com veiculos, elevadores, atrito, seguranca no transito e movimento de objetos.
+
+4. Cinematica
+Descreve o movimento sem analisar suas causas.
+Velocidade media: Vm = distancia / tempo.
+Aceleracao media: a = variacao da velocidade / tempo.
+Como aparece no ENEM?
+Em graficos de posicao e velocidade, deslocamentos, trajetos e interpretacao de unidades.
+
+5. Termologia
+Estuda temperatura e calor. Temperatura relaciona-se ao estado de agitacao das particulas; calor e energia transferida devido a diferenca de temperatura.
+Como aparece no ENEM?
+Em clima, conforto termico, funcionamento de equipamentos e trocas de calor.
+6. Calorimetria
+Estuda as trocas de calor.
+Calor sensivel: Q = m * c * variacao de temperatura.
+Calor latente: Q = m * L.
+Exemplo: aquecer uma substancia exige energia que depende da massa, do calor especifico e da variacao de temperatura.
+Como aparece no ENEM?
+Em aquecimento, resfriamento, mudancas de estado fisico e isolamento termico.
+
+7. Optica
+Estuda a luz e sua interacao com a materia. Reflexao ocorre quando a luz retorna ao meio de origem; refracao ocorre quando muda de meio e sua velocidade se altera.
+Como aparece no ENEM?
+Em espelhos, lentes, oculos, cameras, fibras opticas e formacao de imagens.
+
+8. Hidrostatica
+Estuda fluidos em repouso. Pressao: p = F/A. A pressao em um liquido aumenta com a profundidade: p = d * g * h.
+Como aparece no ENEM?
+Em caixas-dagua, mergulho, barragens, prensa hidraulica e empuxo.
+9. Termodinamica
+Estuda calor, trabalho e transformacoes de energia. A primeira lei pode ser expressa como variacao da energia interna = calor recebido - trabalho realizado pelo sistema.
+Como aparece no ENEM?
+Em motores, refrigeradores, maquinas termicas, eficiencia energetica e impactos ambientais.

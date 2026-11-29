@@ -72,3 +72,9 @@ target_link_libraries(ENEMzandia PRIVATE
     glfw
     opengl32
 )
+
+if(WIN32)
+    target_link_libraries(ENEMzandia PRIVATE opengl32)
+else()
+    target_link_libraries(ENEMzandia PRIVATE GL)
+endif()
