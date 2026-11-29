@@ -35,7 +35,7 @@ namespace {
 		}
 		else {
 			codigo = ReturnCode(0);
-		}
+}
 
 		if (codigo) {
 			std::cout << "INITIALIZE FILE ERROR (" << codigo << ")" << std::endl;

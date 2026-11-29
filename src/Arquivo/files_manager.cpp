@@ -40,6 +40,8 @@ typedef struct idxResults {
     int iRed = -1;
 } ColunsResultsIndex;
 
+ReturnCode returnData(Request request);
+
 ReturnCode module4Execution(uint8_t cod) {
     if(!cod) {
         return ReturnCode::UNEXPECTEDERROR;
@@ -100,7 +102,10 @@ Request receive(uint8_t moduleId) {
         return Request{};
     }
 
-    arquivoConexao.close();
+    if(r.requiredData < 0 || r.requiredData > 11) {
+        arquivoConexao.close();
+        return Request{};
+    }
 
 	std::cout << "RECEIVEING { " << requestCode.id << ", " << requestCode.requiredData << ", " << requestCode.state << ", " << requestCode.year << "} from " << requestCode.id << std::endl;
 
@@ -167,7 +172,7 @@ ReturnCode returnData(Request request) {
         headerFile.open("files/enem_results_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
         if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
         type = 1;
-	}
+    }
 	else {
 		dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
 		headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);

@@ -6,6 +6,7 @@
 
 #include "Interface/home_screen.hpp"
 #include "Interface/estatisticas_screen.hpp"
+#include "Interface/pagina3_screen.hpp"
 #include "Interface/simulado_screen.hpp"
 #include "Interface/portal_screen.hpp"
 #include "../Nucleo/nucleoMaster.hpp"
@@ -42,6 +43,9 @@ namespace {
             break;
          case AppPage::Portal:
             DrawPortalScreen();
+            break;
+        case AppPage::Pagina3:
+            DrawPagina3Screen();
             break;
         case AppPage::Simulado:
             DrawSimuladoScreen();
@@ -94,6 +98,8 @@ void Update() {
     DrawNavigationButton("Estatisticas", AppPage::Estatisticas);
     ImGui::SameLine(0.0f, 10.0f);
     DrawNavigationButton("Portal", AppPage::Portal);
+    ImGui::SameLine(0.0f, 10.0f);
+    DrawNavigationButton("Pagina3", AppPage::Pagina3);
     ImGui::SameLine(0.0f, 10.0f);
     DrawNavigationButton("Simulado", AppPage::Simulado);
     

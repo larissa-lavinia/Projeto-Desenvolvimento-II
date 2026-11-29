@@ -70,6 +70,7 @@ target_include_directories(ENEMzandia PRIVATE
 target_link_libraries(ENEMzandia PRIVATE
     imgui
     glfw
+    opengl32
 )
 
 if(WIN32)

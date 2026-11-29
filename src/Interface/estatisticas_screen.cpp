@@ -1,6 +1,6 @@
 #include "Interface/estatisticas_screen.hpp"
 
-#include "imgui.h"
+#include "imgui.h" 
 #include "nucleo/estruturas.hpp"
 #include "../Estatisticas/Estatisticas.h"
 #include "../Arquivo/files_manager.hpp"
@@ -16,6 +16,24 @@
 #include <iostream>
 
 using namespace std;
+
+
+// ============================================================================
+//  Tela de estatisticas do ENEM 
+//
+//    participantesFicticios() -> lista de Participant ficticios (structs do nucleo)
+//    calcularEstatisticas()   -> calcula as medias usando ScoreData::GetExam / GetEssay
+//
+//  como os dados vao ficar em arquivos separados por estado (cada estado tem os
+//  participantes dele), a tela pede os participantes UF por UF:
+//
+//    participantesDaUf(ano, uf) -> unica funcao que acessa os dados (por enquanto amostra ficticia)
+//    calcularEstatisticas()   -> percorre so as UFs que passam no filtro e calcula as medias
+//    DrawEstatisticasScreen()      -> desenha os filtros e o resultado
+//
+//  ainda ficticio: participantes, inscritos/presentes/ausentes (tabela kUfs)
+//  e nota por area (Score guarda so acertos e redacao).
+// ============================================================================
 
 namespace {
 
@@ -39,17 +57,19 @@ namespace {
 	const char* tipos[] = {
 		"Sexo", "Escola", "Treineiro", "Ensino médio",
 		"Raça/cor", "Nacionalidade", "Idade", "Renda"
-	};
+    };
 
 	const char* tiposRequest[] = {
 		"sexo", "escola", "treineiro", "ensino_medio",
 		"raca/cor", "nacionalidade", "idade", "renda"
-	};
+    };
 
 	struct UF {
 		const char* nome;
-		int regiao;
-	};
+        int regiao;
+        int inscritosMil;
+        int presentesMil;
+    };
 
 	const UF ufs[] = {
 		{"AC",1},{"AL",2},{"AP",1},{"AM",1},{"BA",2},
@@ -58,7 +78,8 @@ namespace {
 		{"PR",5},{"PE",2},{"PI",2},{"RJ",4},{"RN",2},
 		{"RS",5},{"RO",1},{"RR",1},{"SC",5},{"SP",4},
 		{"SE",2},{"TO",1}
-	};
+    };
+    constexpr int kQtdUfs = IM_ARRAYSIZE(kUfs);
 
 	constexpr int qtdUF = sizeof(ufs) / sizeof(ufs[0]);
 
@@ -71,7 +92,7 @@ namespace {
 	struct Resultado {
 		int quantidade = 0;
 		double media = 0;
-	};
+    };
 
 	void FormatInt(int v, char* out, size_t size) {
 		char temp[32];
@@ -85,10 +106,10 @@ namespace {
 				out[p++] = '.';
 
 			out[p++] = temp[i];
-		}
+    }
 
 		out[p] = '\0';
-	}
+        }
 
 	void FormatDouble(double v, char* out, size_t size) {
 		std::snprintf(out, size, "%.1f", v);
@@ -96,7 +117,7 @@ namespace {
 		for (char* p = out; *p; ++p)
 			if (*p == '.')
 				*p = ',';
-	}
+    }
 
 	void Text(ImDrawList* dl, float x, float y,	float size, ImU32 color, const char* text) {
 		dl->AddText(ImGui::GetFont(), size, { x, y }, color, text);
@@ -128,7 +149,7 @@ namespace {
 		ImGui::SetCursorScreenPos({ x, y + 20 });
 		ImGui::SetNextItemWidth(width);
 		ImGui::Combo(id, value, items, count);
-	}
+            }
 
 	int MontarEstados(int regiao, const char** nomes, int* indices) {
 		int n = 0;
@@ -142,10 +163,14 @@ namespace {
 
 			nomes[n] = ufs[i].nome;
 			indices[n++] = i;
-		}
+        }
+        static const ParticipantesPorUf amostra24 = participantesFicticios(kAmostra, 24);
+        return amostra24[ufIdx];
+    }
 
 		return n;
-	}
+        }
+        s.areas[4] = { "Redação", 0.0f, 0, 0.0f };
 
 	void MontarValores(int tipo, const char** nomes, uint8_t* valores, int& quantidade) {
 
@@ -155,22 +180,22 @@ namespace {
 			nomes[0] = "Masculino"; valores[0] = 1;
 			nomes[1] = "Feminino";  valores[1] = 2;
 			quantidade = 2;
-		}
+                }
 		else if (tipo == 1) {
 			nomes[0] = "Pública"; valores[0] = 1;
 			nomes[1] = "Privada"; valores[1] = 2;
 			quantidade = 2;
-		}
+            }
 		else if (tipo == 2) {
 			nomes[0] = "Não"; valores[0] = 0;
 			nomes[1] = "Sim"; valores[1] = 1;
 			quantidade = 2;
-		}
+        }
 		else if (tipo == 3) {
 			nomes[0] = "Concluído"; valores[0] = 1;
 			nomes[1] = "Cursando";  valores[1] = 2;
 			quantidade = 2;
-		}
+        }
 		else if (tipo == 4) {
 			nomes[0] = "Não declarado"; valores[0] = 0;
 			nomes[1] = "Branca";        valores[1] = 1;
@@ -179,7 +204,7 @@ namespace {
 			nomes[4] = "Amarela";       valores[4] = 4;
 			nomes[5] = "Indígena";      valores[5] = 5;
 			quantidade = 6;
-		}
+    }
 		else if (tipo == 5) {
 			nomes[0] = "Brasileira";   valores[0] = 1;
 			nomes[1] = "Naturalizado"; valores[1] = 2;
@@ -208,8 +233,9 @@ namespace {
 			nomes[4] = "10 a 20 salários";   valores[4] = 5;
 			nomes[5] = "Mais de 20 salários"; valores[5] = 6;
 			quantidade = 6;
-		}
-	}
+        }
+        return n;
+    }
 
 	// Ligar esta função ao files_manager.
 	// Ela deve retornar os participantes do ano/região/UF selecionados.
@@ -230,7 +256,7 @@ namespace {
 
 			while (response.read((char*)&partBuffer, sizeof(Participant))) {
 				filtredParticipants.push_back(partBuffer);
-			}
+    }
 
 			if (response.bad())
 				return false;
@@ -247,15 +273,15 @@ namespace {
 			std::copy(filtredParticipants.begin(), filtredParticipants.end(), dados);
 
 			return true;
-		}
+        }
 		else {
 			Request newRequest = { 5, (uint8_t)ano, (uint8_t)uf, 255 };
 			if (send(1, newRequest) != ReturnCode::SUCCESS)
 				return false;
-		}
+    }
 
 		return false;
-	}
+    }
 
 	Resultado Calcular(int ano, int regiao, int uf, int tipo, int valor) {
 
@@ -287,9 +313,9 @@ namespace {
 		delete r;
 
 		return resultado;
-	}
+        }
 
-}
+    }
 
 void DrawEstatisticasScreen() {
 
@@ -326,7 +352,7 @@ void DrawEstatisticasScreen() {
 	if (regiaoSel != regiaoAnterior) {
 		estadoSel = 0;
 		regiaoAnterior = regiaoSel;
-	}
+            }
 
 	int qtdEstados = MontarEstados(regiaoSel, estados, indicesUF);
 
@@ -370,7 +396,7 @@ void DrawEstatisticasScreen() {
 		ultimoEstado = indicesUF[estadoSel];
 		ultimoTipo = tipoSel;
 		ultimoValor = valorSel;
-	}
+    }
 
 	char quantidade[32];
 	char media[32];
@@ -390,6 +416,14 @@ void DrawEstatisticasScreen() {
 
 	Text(dl, left + 20, y + 72, 14,	TEXT, "participantes no filtro");
 
+    // --- Filtros ---
+    const float gap = 16.0f;
+    const float filterW = std::min(220.0f, (contentW - 3.0f * gap) / 4.0f);
+    float fx = left;
+    DrawFilter(dl, "ANO / EDIÇÃO",     "##f_ano",    &g_anoSel,    kAnos,
+               IM_ARRAYSIZE(kAnos),    fx, y, filterW); fx += filterW + gap;
+    DrawFilter(dl, "REGIÃO",           "##f_regiao", &g_regiaoSel, kRegioes,
+               IM_ARRAYSIZE(kRegioes), fx, y, filterW); fx += filterW + gap;
 
 	float x2 = left + cardW + gap;
 
@@ -401,6 +435,11 @@ void DrawEstatisticasScreen() {
 
 	Text(dl, x2 + 20, y + 72, 14, TEXT, "média nas quatro áreas");
 
+    char inscritos[32], presentes[32], ausentes[32];
+    char pctPresentes[16], pctAusentes[16];
+    FormatInt(stats.inscritos, inscritos, sizeof(inscritos));
+    FormatInt(stats.presentes, presentes, sizeof(presentes));
+    FormatInt(stats.ausentes,  ausentes,  sizeof(ausentes));
 
 	x2 += cardW + gap;
 
