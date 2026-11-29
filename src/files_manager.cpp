@@ -95,12 +95,12 @@ Request receive(uint8_t moduleId) {
         return Request{};
     }
 
-    if(r.state < 0 || r.state > 26) {
+    if(r.state > 26 && r.state != 255) {
         arquivoConexao.close();
         return Request{};
     }
 
-    if(r.requiredData < 0 || r.requiredData > 11) {
+    if(r.requiredData > 11) {
         arquivoConexao.close();
         return Request{};
     }
@@ -110,10 +110,12 @@ Request receive(uint8_t moduleId) {
     return r;
 }
 
-int getTotalEntrants(uint8_t year, uint8_t uf) {
+int getTotalEntrants(uint8_t year, uint8_t uf, uint8_t type) {
     if(year < 24 || year > 25) return -1;
 
-    std::ifstream file("files/enem_social_header_" + std::to_string((int)year) + ".dat", std::ios::binary);
+    std::string prefix = type == 0 ? "enem_social_header_" : "enem_results_header_";
+
+    std::ifstream file("files/" + prefix + std::to_string((int)year) + ".dat", std::ios::binary);
     if(!file.is_open()) return -1;
 
     if(uf == 255) {
@@ -134,11 +136,11 @@ int getTotalEntrants(uint8_t year, uint8_t uf) {
     }
 }
 
-int getPosition(std::ifstream& file, uint8_t year, uint8_t uf) {
+int getPosition(std::ifstream& file, uint8_t year, uint8_t uf, uint8_t type) {
     if(uf == 255) return 0;
     int amount = 0;
     for(int i = 0; i < uf; i++) {
-        amount += getTotalEntrants(year, i);
+        amount += getTotalEntrants(year, i, type);
     }
     return amount * sizeof(Personal);
 }
@@ -150,20 +152,23 @@ ReturnCode returnData(Request request) {
 
     std::ifstream dataFile;
     std::ifstream headerFile;
+    int type;
     if(request.requiredData <= 1) {
         dataFile.open("files/enem_social_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
         headerFile.open("files/enem_social_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
         if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
+        type = 0;
     } else {
         dataFile.open("files/enem_results_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
         headerFile.open("files/enem_results_header_" + std::to_string((int)request.year) + ".dat", std::ios::binary);
         if(!dataFile.is_open() || !headerFile.is_open()) return ReturnCode::FILEERROR;
+        type = 1;
     }
     std::ofstream responseFile("files/connection" + std::to_string((int)request.id) + ".dat", std::ios::binary);
     if(!responseFile.is_open()) return ReturnCode::FILEERROR;
 
-    int amount = getTotalEntrants(request.year, request.state);
-    dataFile.seekg(getPosition(headerFile, request.year, request.state));
+    int amount = getTotalEntrants(request.year, request.state, type);
+    dataFile.seekg(getPosition(headerFile, request.year, request.state, type));
 
     switch(request.requiredData) {
     case 0: { // participante
@@ -265,6 +270,7 @@ AreaScore createAreaScore(const std::string& answers, const std::string& key) {
 }
 
 void compressLCResponses(std::string &key, uint8_t type) {
+    if(key.size() <= 5) return;
     if(!type) { // inglês
         key.erase(5, 5);
     } else {
@@ -289,7 +295,7 @@ Score createScore(const std::string& line, std::string& uf, ColunsResultsIndex i
         else if(count == indexes.iGabLC) sequences[6] = field;
         else if(count == indexes.iGabMT) sequences[7] = field;
         else if(count == indexes.iLang) lang = (uint8_t)toInt(field);
-        else if(count == indexes.iRed) s.essay = (uint8_t)toInt(field);
+        else if(count == indexes.iRed) s.essay = (uint16_t)toInt(field);
         else if(count == indexes.iUF) uf = field;
         count++;
     }
@@ -365,9 +371,9 @@ bool fileVerification(const std::string& line, ColunsSocialIndex& indexes, Colun
             count++;
         }
         
-        return ResIndexes.iResCN != -1 && ResIndexes.iResCH != -1 && ResIndexes.iResLC != -1 && ResIndexes.iResMT
-            && ResIndexes.iLang != -1 && ResIndexes.iGabCN != -1 && ResIndexes.iGabCH != -1 && ResIndexes.iGabLC
-            && ResIndexes.iGabMT != -1 && ResIndexes.iRed != -1;
+        return ResIndexes.iResCN != -1 && ResIndexes.iResCH != -1 && ResIndexes.iResLC != -1 && ResIndexes.iResMT != -1
+            && ResIndexes.iLang != -1 && ResIndexes.iGabCN != -1 && ResIndexes.iGabCH != -1 && ResIndexes.iGabLC != -1
+            && ResIndexes.iGabMT != -1 && ResIndexes.iRed != -1 && ResIndexes.iUF != -1;
     }
 
 }
@@ -411,7 +417,7 @@ ReturnCode initializeDataFile(std::string path, uint8_t year, uint8_t fileType) 
 
         std::ofstream headerFile("files/enem_social_header_" + std::to_string((int)year) + ".dat", std::ios::binary);
         if(!headerFile.is_open()) return ReturnCode::FILEERROR;
-        for(int i = 0; i < 27; i++) {
+        for(int i = 0; i < 28; i++) {
             headerFile.write((const char*)&amountByState[i], sizeof(int));
         }
 
@@ -445,7 +451,8 @@ ReturnCode initializeDataFile(std::string path, uint8_t year, uint8_t fileType) 
 
         std::ofstream headerFile("files/enem_results_header_" + std::to_string((int)year) + ".dat", std::ios::binary);
         if(!headerFile.is_open()) return ReturnCode::FILEERROR;
-        for(int i = 0; i < 27; i++) {
+        
+        for(int i = 0; i < 28; i++) {
             headerFile.write((const char*)&amountByState[i], sizeof(int));
         }
         headerFile.close();

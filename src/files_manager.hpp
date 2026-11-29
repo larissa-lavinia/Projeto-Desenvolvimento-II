@@ -52,7 +52,6 @@ ReturnCode send(uint8_t moduleId, Request requestCode);
  * 
  * @return requisição recebida
  */
-
 Request receive(uint8_t moduleId);
 
 /** @brief Inicialização de microdados
