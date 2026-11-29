@@ -2,6 +2,8 @@
 
 #include "imgui.h"
 
+#include "nucleo/estruturas.hpp"
+
 #include "Interface/home_screen.hpp"
 #include "Interface/estatisticas_screen.hpp"
 #include "Interface/pagina2_screen.hpp"
