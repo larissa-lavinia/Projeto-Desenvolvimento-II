@@ -1,0 +1,17 @@
+[inscricao]
+participante 16
+
+sexo 1			pos 0
+tipo e.m 1		pos 1
+treineiro 1		pos 2
+situação e.m 2	pos 3
+cor 3			pos 5
+nacionalidade 3	pos 8
+faixa etaria 5	pos 11
+
+socio_eco 16
+
+ocup pai 3		pos 0
+ocup mae 3		pos 3
+renda fam 5		pos 6
+qnt pessoas 5	pos 11
